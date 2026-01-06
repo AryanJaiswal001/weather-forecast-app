@@ -3,6 +3,8 @@
 import SearchBar from "@/src/components/SearchBar";
 import WeatherCard from "@/src/components/WeatherCard";
 import { useWeather } from "@/src/hooks/useWeather";
+import Skeleton from "@/src/components/Skeleton";
+
 export default function Home() {
   const { weather, loading, error, fetchByCity, unit,toggleUnit } = useWeather();
 
@@ -25,7 +27,7 @@ export default function Home() {
       </div>
 
       <div className="mt-6 text-green-400">
-        {loading && <p>Loading...</p>}
+        {loading && <Skeleton></Skeleton>}
         {error && <p className="text-red-500">{error}</p>}
         {weather && <WeatherCard weather={weather}></WeatherCard>}
       </div>
