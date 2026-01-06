@@ -5,3 +5,23 @@
 // - Forecast data
 // - Location/coordinates
 // - Temperature units
+export interface WeatherCondition{
+    main:string;
+    description:string;
+}
+
+export interface WeatherMain{
+    temp:number;
+    humidity:number;
+}
+
+export interface Wind{
+    speed:number;
+}
+
+export interface CurrentWeatherResponse{
+    name:string;
+    weather:WeatherCondition[];
+    main:WeatherMain;
+    wind:Wind;
+}

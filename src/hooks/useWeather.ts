@@ -1,3 +1,46 @@
+import {useState} from 'react';
+import { CurrentWeatherResponse } from '@/src/types/weather';
+
+
 export function useWeather() {
-  return {};
+  const [weather,setWeather]=useState<CurrentWeatherResponse|null>(null);
+  const [loading,setLoading]=useState(false);
+  const [error,setError]=useState<string|null>(null);
+  const [unit,setUnit]=useState<"metric"|"imperial">("metric")
+  const toggleUnit=()=>{
+    setUnit((prev)=>(prev==="metric"?"imperial":"metric"));
+  }
+
+  const fetchByCity=async(city:string)=>{
+    if(!city) return;
+
+    setLoading(true);
+    setError(null);
+
+    try{
+      const res=await fetch(
+        `https://api.openweathermap.org/data/2.5/weather?q=${city}&units=${unit}&appid=${process.env.NEXT_PUBLIC_WEATHER_API_KEY}`
+      );
+      if(!res.ok){
+        throw new Error("City not found")
+      }
+      const data:CurrentWeatherResponse=await res.json();
+    }
+    catch(err)
+    {
+      setError(err instanceof Error ? err.message:"Something went wrong");
+    }
+    finally{
+      setLoading(false);
+    }
+  };
+
+  return {
+    weather,
+    loading,
+    error,
+    unit,
+    toggleUnit,
+    fetchByCity,
+  };
 }

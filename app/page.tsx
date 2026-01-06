@@ -1,9 +1,13 @@
-export default function Home() {
-  return (
-    <main className="flex min-h-screen items-center justify-center bg-gray-100">
-      <h1 className="text-3xl font-bold text-blue-600">
-        Weather App Setup Complete 🌤️
-      </h1>
+import SearchBar from "@/src/components/SearchBar";
+
+export default function Home(){
+  const handleSearch=(city:string)=>{
+    console.log("Searching for",city);
+  };
+
+  return(
+    <main className="min-h-screen p-4">
+      <SearchBar onSearch={handleSearch}></SearchBar>
     </main>
-  );
+  )
 }
