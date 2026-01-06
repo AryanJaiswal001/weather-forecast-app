@@ -25,3 +25,19 @@ export interface CurrentWeatherResponse {
   main: WeatherMain;
   wind: Wind;
 }
+
+export interface ForecastItem {
+    date: string;
+    temp: number;
+    condition:string;
+}
+
+export interface ForecastResponseItem {
+    dt_txt: string;
+    main:{
+        temp:number;
+    };
+    weather:{
+        main:string;
+    }[];
+}
