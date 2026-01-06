@@ -1,14 +1,34 @@
-"use client"
+"use client";
+
 import SearchBar from "@/src/components/SearchBar";
+import WeatherCard from "@/src/components/WeatherCard";
+import { useWeather } from "@/src/hooks/useWeather";
+export default function Home() {
+  const { weather, loading, error, fetchByCity, unit,toggleUnit } = useWeather();
 
-export default function Home(){
-  const handleSearch=(city:string)=>{
-    console.log("Searching for",city);
-  };
+  console.log("Render:", { weather, loading, error });
 
-  return(
+  return (
     <main className="min-h-screen p-4">
-      <SearchBar onSearch={handleSearch}></SearchBar>
+      <SearchBar onSearch={fetchByCity} />
+
+      {/* Unit Toggle */}
+      <div className="mt-4 flex items-center gap-3">
+        <span className="text-sm text-gray-400">Unit:</span>
+
+        <button
+          onClick={toggleUnit}
+          className="rounded-md border border-gray-600 px-3 py-1 text-sm text-white hover:bg-gray-800 transition"
+        >
+          {unit === "metric" ? "°C" : "°F"}
+        </button>
+      </div>
+
+      <div className="mt-6 text-green-400">
+        {loading && <p>Loading...</p>}
+        {error && <p className="text-red-500">{error}</p>}
+        {weather && <WeatherCard weather={weather}></WeatherCard>}
+      </div>
     </main>
-  )
+  );
 }
