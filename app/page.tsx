@@ -1,3 +1,4 @@
+"use client"
 import SearchBar from "@/src/components/SearchBar";
 
 export default function Home(){
