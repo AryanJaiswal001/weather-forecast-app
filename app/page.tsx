@@ -4,10 +4,22 @@ import SearchBar from "@/src/components/SearchBar";
 import WeatherCard from "@/src/components/WeatherCard";
 import { useWeather } from "@/src/hooks/useWeather";
 import Skeleton from "@/src/components/Skeleton";
+import { useGeolocation } from "@/src/hooks/useGeolocation";
+import { useEffect } from "react";
+
+
 
 export default function Home() {
-  const { weather, loading, error, fetchByCity, unit,toggleUnit } = useWeather();
+  const { weather, loading, error, fetchByCity,fetchByCoords, unit,toggleUnit } = useWeather();
+  const { coords } = useGeolocation();
 
+  useEffect(() => {
+    if (coords) {
+      fetchByCoords(coords.latitude, coords.longtitude);
+    }
+  }, [coords,fetchByCoords]);
+
+  
   console.log("Render:", { weather, loading, error });
 
   return (

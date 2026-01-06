@@ -26,7 +26,7 @@ export function useWeather() {
       console.log("Response status:", res.status);
 
       if (!res.ok) {
-        throw new Error("City not found");
+        throw new Error("Failed to fetch weather data");
       }
 
       const data: CurrentWeatherResponse = await res.json();
@@ -40,6 +40,29 @@ export function useWeather() {
     }
   };
 
+  const fetchByCoords = async (lat: number, lon: number) => {
+    setLoading(true);
+    setError(null);
+
+    try {
+      const res = await fetch(
+        `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&units=${unit}&appid=${process.env.NEXT_PUBLIC_WEATHER_API_KEY}`
+      );
+
+      if (!res.ok) {
+        throw new Error("Failed to fetch weather");
+      }
+
+      const data: CurrentWeatherResponse = await res.json();
+      setWeather(data);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Something went wrong");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+
   return {
     weather,
     loading,
@@ -47,5 +70,6 @@ export function useWeather() {
     unit,
     toggleUnit,
     fetchByCity,
+    fetchByCoords,
   };
 }
