@@ -23,9 +23,9 @@ export default function SearchBar({ onSearch }: SearchBarProps) {
   };
 
   return (
-    <div className="relative flex-1">
+    <div className="relative w-full">
       <div
-        className={`flex items-center gap-2 rounded-2xl border bg-[var(--color-bg-card)] 
+        className={`flex min-h-16 items-center gap-2 rounded-2xl border bg-[var(--color-bg-card)] 
                     px-4 py-3 transition-all duration-300 ${
                       isFocused
                         ? "border-[var(--color-accent)] shadow-lg shadow-[var(--color-accent)]/10"

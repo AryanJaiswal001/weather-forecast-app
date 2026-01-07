@@ -54,14 +54,14 @@ export default function Home() {
   const showEmptyState = !loading && !weather && !error;
 
   return (
-    <div className="min-h-screen flex flex-col">
-      {/* Section 1: Header (Global Controls Only) */}
+    <div className="min-h-screen flex flex-col bg-[var(--color-bg-primary)]">
+      {/* Header - Full width, manages its own internal spacing */}
       <Header />
 
-      {/* Centered Content Container */}
+      {/* Main Content - Single width container for all page content */}
       <main className="flex-1 w-full max-w-6xl mx-auto px-6">
-        {/* Section 2: Search & Location Controls */}
-        <section className="mt-8">
+        {/* Search Controls Section */}
+        <section className="pt-10">
           <SearchControls
             onSearch={handleSearch}
             onLocationClick={handleLocationClick}
@@ -74,61 +74,63 @@ export default function Home() {
 
         {/* Error State */}
         {error && (
-          <div
-            className="mt-10 flex items-center gap-3 rounded-2xl border border-red-500/20 
-                       bg-red-500/10 px-6 py-4"
-          >
-            <svg
-              className="h-5 w-5 text-red-500 shrink-0"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
+          <section className="mt-8">
+            <div
+              className="flex items-center gap-3 rounded-2xl border border-red-500/20 
+                         bg-red-500/10 px-6 py-4"
             >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-              />
-            </svg>
-            <p className="text-red-500 font-medium">{error}</p>
-          </div>
+              <svg
+                className="h-5 w-5 text-red-500 shrink-0"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                />
+              </svg>
+              <p className="text-red-500 font-medium">{error}</p>
+            </div>
+          </section>
         )}
 
         {/* Empty State */}
         {showEmptyState && (
-          <section className="mt-10">
+          <section className="mt-8">
             <EmptyState />
           </section>
         )}
 
         {/* Loading State */}
         {loading && (
-          <div className="mt-10 space-y-8">
+          <section className="mt-8 space-y-8">
             <Skeleton />
-            <div className="mt-12">
+            <div className="pt-4">
               <div className="mb-6 h-6 w-32 rounded-lg animate-shimmer" />
               <ForecastSkeleton />
             </div>
-          </div>
+          </section>
         )}
 
         {/* Weather Content */}
         {!loading && weather && (
-          <>
-            {/* Section 3: Primary Weather Hero */}
-            <section className="mt-10">
+          <div className="mt-8 space-y-8">
+            {/* Weather Hero */}
+            <section>
               <WeatherHero weather={weather} unit={unit} />
             </section>
 
-            {/* Section 4a: Weather Details */}
-            <section className="mt-8">
+            {/* Weather Details */}
+            <section>
               <WeatherDetails weather={weather} unit={unit} />
             </section>
 
-            {/* Section 4b: 5-Day Forecast */}
+            {/* 5-Day Forecast */}
             {forecast && forecast.length > 0 && (
-              <section className="mt-12">
+              <section className="pt-4">
                 <div className="mb-6 flex items-center gap-3">
                   <div className="h-6 w-1 rounded-full bg-gradient-to-b from-[var(--color-accent)] to-purple-500" />
                   <h2 className="text-lg font-semibold text-[var(--color-text-primary)]">
@@ -147,13 +149,13 @@ export default function Home() {
                 </div>
               </section>
             )}
-          </>
+          </div>
         )}
       </main>
 
-      {/* Footer */}
-      <footer className="mt-16 border-t border-[var(--color-border)] py-8">
-        <div className="mx-auto max-w-6xl px-6">
+      {/* Footer - Full width, manages its own internal spacing */}
+      <footer className="mt-auto border-t border-[var(--color-border)] bg-[var(--color-bg-primary)]">
+        <div className="mx-auto max-w-6xl px-6 py-8">
           <p className="text-center text-sm text-[var(--color-text-tertiary)]">
             Weather data provided by OpenWeatherMap
           </p>
