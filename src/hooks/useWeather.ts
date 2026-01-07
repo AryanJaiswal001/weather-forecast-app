@@ -106,6 +106,39 @@ export function useWeather() {
     [unit]
   );
 
+  const fetchForecastByCoords = async (lat: number, lon: number) => {
+    try {
+      const res = await fetch(
+        `https://api.openweathermap.org/data/2.5/forecast?lat=${lat}&lon=${lon}&units=${unit}&appid=${process.env.NEXT_PUBLIC_WEATHER_API_KEY}`
+      );
+
+      if (!res.ok) {
+        throw new Error("Failed to fetch forecast");
+      }
+
+      const data = await res.json();
+
+      const dailyMap = new Map<string, ForecastItem>();
+
+      data.list.forEach((item: ForecastResponseItem) => {
+        const date = item.dt_txt.split(" ")[0];
+
+        if (!dailyMap.has(date)) {
+          dailyMap.set(date, {
+            date,
+            temp: item.main.temp,
+            condition: item.weather[0].main,
+          });
+        }
+      });
+
+      setForecast(Array.from(dailyMap.values()).slice(0, 5));
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+
   return {
     weather,
     forecast,
@@ -116,5 +149,6 @@ export function useWeather() {
     fetchByCity,
     fetchByCoords,
     fetchForecastByCity,
+    fetchForecastByCoords,
   };
 }
