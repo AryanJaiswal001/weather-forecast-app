@@ -20,19 +20,22 @@ export default function ForecastCard({
   return (
     <div
       className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-card)] 
-                 p-4 text-center transition-colors hover:bg-[var(--color-bg-card-hover)]"
+                 p-5 flex flex-col items-center transition-all duration-200 
+                 hover:border-[var(--color-accent)]"
     >
       {/* Day and date */}
-      <p className="text-[var(--color-text-primary)] font-semibold">{day}</p>
-      <p className="text-[var(--color-text-tertiary)] text-xs">{date}</p>
-
-      {/* Weather icon */}
-      <div className="my-3">
-        <span className="text-3xl">{icon}</span>
+      <div className="text-center mb-4">
+        <p className="text-[var(--color-text-primary)] text-base font-semibold">
+          {day}
+        </p>
+        <p className="text-[var(--color-text-tertiary)] text-sm mt-1">{date}</p>
       </div>
 
+      {/* Weather icon */}
+      <span className="text-3xl my-3">{icon}</span>
+
       {/* Temperature */}
-      <p className="text-xl font-bold text-[var(--color-text-primary)]">
+      <p className="text-2xl mx-3 font-bold text-[var(--color-text-primary)] mt-3">
         {Math.round(forecast.temp)}°
         <span className="text-sm font-normal text-[var(--color-text-tertiary)]">
           {unit === "metric" ? "C" : "F"}
@@ -40,7 +43,7 @@ export default function ForecastCard({
       </p>
 
       {/* Condition */}
-      <p className="mt-1 text-xs text-[var(--color-text-secondary)]">
+      <p className="text-sm text-[var(--color-text-tertiary)] mt-2">
         {forecast.condition}
       </p>
     </div>

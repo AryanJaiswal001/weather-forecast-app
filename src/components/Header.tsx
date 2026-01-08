@@ -35,10 +35,8 @@ export default function Header() {
           </span>
         </div>
 
-        <div className="flex w-full justify-end top-0 object-right  px-6">
-          {/* Theme Toggle */}
-          <ThemeToggle />
-        </div>
+        {/* Theme Toggle */}
+        <ThemeToggle />
       </div>
     </header>
   );

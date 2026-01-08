@@ -55,107 +55,105 @@ export default function Home() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[var(--color-bg-primary)]">
-      {/* Header - Full width, manages its own internal spacing */}
+      {/* Header */}
       <Header />
 
-      {/* Main Content - Single width container for all page content */}
-      <main className="flex-1 w-full max-w-6xl mx-auto px-6">
-        {/* Search Controls Section */}
-        <section className="pt-10">
-          <SearchControls
-            onSearch={handleSearch}
-            onLocationClick={handleLocationClick}
-            locationLoading={locationLoading}
-            locationError={locationError}
-            unit={unit}
-            onUnitToggle={toggleUnit}
-          />
-        </section>
+      {/* Main Content */}
+      <main className="flex-1 w-full">
+        {/* Search Controls - Sticky */}
+        <div className="sticky top-0 z-20 bg-[var(--color-bg-primary)] pt-6 pb-4">
+          <div className="max-w-7xl mx-auto px-6">
+            <SearchControls
+              onSearch={handleSearch}
+              onLocationClick={handleLocationClick}
+              locationLoading={locationLoading}
+              locationError={locationError}
+              unit={unit}
+              onUnitToggle={toggleUnit}
+            />
+          </div>
+        </div>
 
-        {/* Error State */}
-        {error && (
-          <section className="mt-8">
-            <div
-              className="flex items-center gap-3 rounded-2xl border border-red-500/20 
-                         bg-red-500/10 px-6 py-4"
-            >
-              <svg
-                className="h-5 w-5 text-red-500 shrink-0"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
+        {/* Content Area */}
+        <div className="max-w-7xl mx-auto px-6">
+          {/* Error State */}
+          {error && (
+            <div className="mb-6">
+              <div
+                className="flex items-center gap-3 rounded-xl border border-red-500/20 
+                           bg-red-500/10 px-5 py-4"
               >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-                />
-              </svg>
-              <p className="text-red-500 font-medium">{error}</p>
+                <svg
+                  className="h-5 w-5 text-red-500 shrink-0"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                  />
+                </svg>
+                <p className="text-red-500 font-medium">{error}</p>
+              </div>
             </div>
-          </section>
-        )}
+          )}
 
-        {/* Empty State */}
-        {showEmptyState && (
-          <section className="mt-8">
-            <EmptyState />
-          </section>
-        )}
+          {/* Empty State */}
+          {showEmptyState && <EmptyState />}
 
-        {/* Loading State */}
-        {loading && (
-          <section className="mt-8 space-y-8">
-            <Skeleton />
-            <div className="pt-4">
-              <div className="mb-6 h-6 w-32 rounded-lg animate-shimmer" />
-              <ForecastSkeleton />
+          {/* Loading State */}
+          {loading && (
+            <div className="space-y-6">
+              <Skeleton />
+              <div>
+                <div className="mb-6 h-5 w-32 rounded-lg animate-shimmer" />
+                <ForecastSkeleton />
+              </div>
             </div>
-          </section>
-        )}
+          )}
 
-        {/* Weather Content */}
-        {!loading && weather && (
-          <div className="mt-8 space-y-8">
-            {/* Weather Hero */}
-            <section>
-              <WeatherHero weather={weather} unit={unit} />
-            </section>
+          {/* Weather Content */}
+          {!loading && weather && (
+            <div>
+              {/* Hero Card - Full Width */}
+              <div className="mb-6">
+                <WeatherHero weather={weather} unit={unit} />
+              </div>
 
-            {/* Weather Details */}
-            <section>
-              <WeatherDetails weather={weather} unit={unit} />
-            </section>
+              {/* Stats Cards - Below Hero */}
+              <div className="mb-8">
+                <WeatherDetails weather={weather} unit={unit} />
+              </div>
 
-            {/* 5-Day Forecast */}
-            {forecast && forecast.length > 0 && (
-              <section className="pt-4">
-                <div className="mb-6 flex items-center gap-3">
-                  <div className="h-6 w-1 rounded-full bg-gradient-to-b from-[var(--color-accent)] to-purple-500" />
-                  <h2 className="text-lg font-semibold text-[var(--color-text-primary)]">
+              {/* 5-Day Forecast */}
+              {forecast && forecast.length > 0 && (
+                <div>
+                  <h2 className="text-xl font-semibold text-[var(--color-text-primary)] mb-6">
                     5-Day Forecast
                   </h2>
+                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 md:gap-6">
+                    {forecast.map((day, index) => (
+                      <ForecastCard
+                        key={day.date}
+                        forecast={day}
+                        unit={unit}
+                        index={index}
+                      />
+                    ))}
+                  </div>
                 </div>
-                <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-5">
-                  {forecast.map((day, index) => (
-                    <ForecastCard
-                      key={day.date}
-                      forecast={day}
-                      unit={unit}
-                      index={index}
-                    />
-                  ))}
-                </div>
-              </section>
-            )}
-          </div>
-        )}
+              )}
+            </div>
+          )}
+        </div>
       </main>
 
-      {/* Footer - Full width, manages its own internal spacing */}
+      {/* Footer */}
       <footer className="mt-auto border-t border-[var(--color-border)] bg-[var(--color-bg-primary)]">
-        <div className="mx-auto max-w-6xl px-6 py-8">
+        <div className="max-w-7xl mx-auto px-6 py-8">
           <p className="text-center text-sm text-[var(--color-text-tertiary)]">
             Weather data provided by OpenWeatherMap
           </p>

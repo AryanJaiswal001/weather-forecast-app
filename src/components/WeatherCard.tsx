@@ -22,7 +22,7 @@ export default function WeatherCard({
                     border border-[var(--color-border)] shadow-xl"
     >
       {/* Header with gradient */}
-      <div className={`relative bg-gradient-to-br ${gradient} px-8 py-10`}>
+      <div className={`relative bg-gradient-to-br ${gradient} px-10 py-15`}>
         {/* Decorative circles */}
         <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/10" />
         <div className="absolute -right-5 top-20 h-24 w-24 rounded-full bg-white/10" />
